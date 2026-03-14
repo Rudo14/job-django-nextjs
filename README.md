@@ -2,6 +2,8 @@
 
 A full-stack job board application: employers can post jobs and view applicants; individuals can browse jobs, apply, and track their applications. JWT-based auth with cookies.
 
+**Live demo:** [https://job-django-nextjs.vercel.app/](https://job-django-nextjs.vercel.app/)
+
 ---
 
 ## Technologies
