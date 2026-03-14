@@ -44,10 +44,15 @@ SECRET_KEY = env(
     "django-insecure-^7%4r42$#b-^=%p!ta5!41c7sss_uk!qs#nhjuw@6h$9l4rvcl",
 )
 
-# SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = env_bool("DEBUG", True)
+# Local vs production: use ENV=production for production, otherwise local
+ENV = env("ENV", "local").lower()
 
-ALLOWED_HOSTS = env_list("ALLOWED_HOSTS")
+# SECURITY WARNING: don't run with debug turned on in production!
+DEBUG = env_bool("DEBUG", ENV != "production")
+
+ALLOWED_HOSTS = env_list("ALLOWED_HOSTS") or (
+    ["localhost", "127.0.0.1"] if ENV == "local" else []
+)
 
 
 # Application definition
@@ -100,12 +105,27 @@ WSGI_APPLICATION = "core.wsgi.application"
 # Database
 # https://docs.djangoproject.com/en/6.0/ref/settings/#databases
 
-DATABASES = {
-    "default": {
-        "ENGINE": "django.db.backends.sqlite3",
-        "NAME": BASE_DIR / env("DB_NAME", "db.sqlite3"),
+if ENV == "local":
+    # Local: SQLite (current setup)
+    DATABASES = {
+        "default": {
+            "ENGINE": "django.db.backends.sqlite3",
+            "NAME": BASE_DIR / env("DB_NAME", "db.sqlite3"),
+        }
     }
-}
+else:
+    # Production (or any non-local ENV): PostgreSQL from env
+    _db_default = {
+        "ENGINE": env("DB_ENGINE", "django.db.backends.postgresql"),
+        "NAME": env("DB_NAME"),
+        "USER": env("DB_USER"),
+        "PASSWORD": env("DB_PASSWORD"),
+        "HOST": env("DB_HOST", "localhost"),
+        "PORT": env("DB_PORT", "5432"),
+    }
+    if env("DB_SSLMODE"):
+        _db_default["OPTIONS"] = {"sslmode": env("DB_SSLMODE")}
+    DATABASES = {"default": _db_default}
 
 
 # Password validation
