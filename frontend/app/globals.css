@@ -1,0 +1,32 @@
+@import "tailwindcss";
+
+/* Project colors – optional single source of truth (see also app/lib/theme.ts) */
+:root {
+  --background: #f8f8fe;
+  --foreground: #666f81;
+  --border: #e8e8f0;
+  --primary: #666f81;
+  --primary-hover: #555a6b;
+  --accent: #3b82f6;
+  --error: #ef4444;
+  --surface: #fdfdfd;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-accent: var(--accent);
+  --color-error: var(--error);
+  --color-surface: var(--surface);
+  /* Roboto with Arial fallback */
+  --font-sans: var(--font-roboto), Arial, Helvetica, sans-serif;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-roboto), Arial, Helvetica, sans-serif;
+}
